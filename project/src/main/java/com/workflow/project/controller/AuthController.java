@@ -16,31 +16,37 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
-    private final JwtUtil jwtUtil;
 
     @Operation(summary = "Register new tenant")
     @PostMapping("/register-tenant")
-    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+    public ResponseEntity<ApiResponse<String>> register(@RequestBody RegisterRequest request) {
         authService.registerTenant(request);
-        return ResponseEntity.ok("Tenant registered");
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, null, "Tenant registered successfully"));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(
+    public ResponseEntity<ApiResponse<AuthResponse>> login(
             @Valid @RequestBody LoginRequest request) {
-        return ResponseEntity.ok(authService.login(request));
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, authService.login(request), "Login successful")
+        );
     }
 
     @PostMapping("/change-password")
-    public ResponseEntity<?> changePassword(
+    public ResponseEntity<ApiResponse<String>> changePassword(
             @Valid @RequestBody ChangePasswordRequest request) {
         authService.changePassword(request);
-        return ResponseEntity.ok("Password updated successfully");
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, null, "Password updated successfully")
+        );
     }
 
     @PostMapping("/admin/create-user")
-    public ResponseEntity<?> createUser(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<ApiResponse<String>> createUser(@RequestBody CreateUserRequest request) {
         authService.createUser(request);
-        return ResponseEntity.ok("User created successfully");
+        return ResponseEntity.ok(
+                new ApiResponse<>(true, null, "User created successfully")
+        );
     }
 }

@@ -1,5 +1,8 @@
 ### JetBrains (IntelliJ IDEA) ###
 .idea/
+**/ .idea/
+**/target/
+**/*.class
 *.iws
 *.iml
 *.ipr
