@@ -9,6 +9,9 @@ import lombok.Setter;
 public class ChangePasswordRequest {
 
     @NotBlank
+    private String userId;
+
+    @NotBlank
     private String oldPassword;
 
     @NotBlank

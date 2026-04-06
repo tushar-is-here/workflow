@@ -1,6 +1,7 @@
 package com.workflow.project.controller;
 
 import com.workflow.project.dto.*;
+import com.workflow.project.entity.User;
 import com.workflow.project.security.JwtUtil;
 import com.workflow.project.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -19,10 +20,10 @@ public class AuthController {
 
     @Operation(summary = "Register new tenant")
     @PostMapping("/register-tenant")
-    public ResponseEntity<ApiResponse<String>> register(@RequestBody RegisterRequest request) {
-        authService.registerTenant(request);
+    public ResponseEntity<ApiResponse<User>> register(@RequestBody RegisterRequest request) {
+        User user = authService.registerTenant(request);
         return ResponseEntity.ok(
-                new ApiResponse<>(true, null, "Tenant registered successfully"));
+                new ApiResponse<>(true, user, "Tenant registered successfully"));
     }
 
     @PostMapping("/login")

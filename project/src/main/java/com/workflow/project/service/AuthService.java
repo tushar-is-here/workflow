@@ -35,7 +35,7 @@ public class AuthService {
     private final JwtUtil jwtUtil;
 
     @Transactional
-    public void registerTenant(RegisterRequest request) {
+    public User registerTenant(RegisterRequest request) {
 
         if (request.getCompanyName() == null || request.getCompanyName().isEmpty()) {
             throw new WorkflowException(
@@ -101,7 +101,7 @@ public class AuthService {
         user.setRoles(Set.of(adminRole));
         user.setIsFirstLogin(false);
 
-        userRepo.save(user);
+        return userRepo.save(user);
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -142,14 +142,7 @@ public class AuthService {
 
     public void changePassword(ChangePasswordRequest request) {
 
-        CustomUserDetails userDetails =
-                (CustomUserDetails) SecurityContextHolder.getContext()
-                        .getAuthentication()
-                        .getPrincipal();
-
-        String userId = userDetails.getUserId();
-
-        User user = userRepo.findById(userId)
+        User user = userRepo.findById(request.getUserId())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         // Validate old password
